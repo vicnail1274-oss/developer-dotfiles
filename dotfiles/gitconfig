@@ -1,0 +1,46 @@
+# gitconfig template — rename to .gitconfig
+# https://github.com/vicnail1274-oss/developer-dotfiles
+
+[user]
+	name = Your Name
+	email = your@email.com
+
+[core]
+	editor = code --wait
+	autocrlf = input
+	excludesfile = ~/.gitignore_global
+
+[color]
+	ui = auto
+
+[alias]
+	s = status
+	lg = log --oneline --graph --decorate --all
+	co = checkout
+	cob = checkout -b
+	cm = commit -m
+	pushf = push --force-with-lease
+	undo = reset HEAD~1 --mixed
+	stash-all = stash push --include-untracked
+	aliases = config --get-regexp alias
+
+[pull]
+	rebase = false
+
+[push]
+	default = current
+
+[init]
+	defaultBranch = main
+
+[diff]
+	tool = vscode
+
+[difftool "vscode"]
+	cmd = code --wait --diff $LOCAL $REMOTE
+
+[merge]
+	tool = vscode
+
+[mergetool "vscode"]
+	cmd = code --wait $MERGED
